@@ -74,8 +74,18 @@ var EXAM_WHATSAPP = '919966196013';
 
   window.openEntrancePopup = open;
 
+  // "Register now" links (href ends with #register) always open the popup
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-register]');
+    if (!a) return;
+    var onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+    if (onHome) { e.preventDefault(); open(); }
+  });
+  window.addEventListener('hashchange', function () { if (location.hash === '#register') open(); });
+
   // show on every new visit, but never again once submitted; closing it hides it for the rest of this visit
   function auto() {
+    if (location.hash === '#register') { put(sessionStorage, 'epSeen', '1'); open(); return; }
     if (get(localStorage, 'epSubmitted') || get(sessionStorage, 'epSeen')) return;
     put(sessionStorage, 'epSeen', '1');
     setTimeout(open, 900);
