@@ -1,8 +1,10 @@
 /* Notification tab (home page). Edit the notices below; change NOTICE_VERSION when you add a new one so the tab blinks again. */
-var NOTICE_VERSION = '2026-11-26';
+var NOTICE_VERSION = '2026-11-30';
 var NOTICES = [
   { title: 'Admissions open for 2027–28', text: 'Science (PCMB, PCMC) and Commerce (CEBA, HEBA) with hostel facility.' },
   { title: 'Entrance exam for 10th Std students', text: 'Register now. Responses are recorded for admission, merit and scholarship.', action: 'Register now' },
+  { title: 'Admission flyer 2027–28 (PDF)', text: 'Courses, facilities and hostel details in English and Kannada.', href: 'downloads/admission-flyer-2027-28.pdf', file: 'Mangalore-Public-PU-College-Admission-Flyer-2027-28.pdf', label: 'Download PDF' },
+  { title: 'Faculty and programme flyer (PDF)', text: 'Our faculty, coaching, 4-T Programme and salient features.', href: 'downloads/faculty-and-programme-2027-28.pdf', file: 'Mangalore-Public-PU-College-Faculty-Programme-2027-28.pdf', label: 'Download PDF' },
   { title: 'Call or WhatsApp us', text: 'Call 91481 50388 · WhatsApp 78926 31849' }
 ];
 
@@ -22,7 +24,8 @@ var NOTICES = [
   var h = '<div class="nt-top"><b>Notifications</b><button type="button" class="nt-x" aria-label="Close">&times;</button></div><ul>';
   NOTICES.forEach(function (n, i) {
     h += '<li><b>' + n.title + '</b><span>' + n.text + '</span>' +
-      (n.action ? '<button type="button" class="nt-act" data-i="' + i + '">' + n.action + '</button>' : '') + '</li>';
+      (n.action ? '<button type="button" class="nt-act" data-i="' + i + '">' + n.action + '</button>' : '') +
+      (n.href ? '<a class="nt-dl" href="' + n.href + '" download="' + n.file + '">' + n.label + '</a>' : '') + '</li>';
   });
   panel.innerHTML = h + '</ul>';
 
