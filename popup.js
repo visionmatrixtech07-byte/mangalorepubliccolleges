@@ -1,6 +1,6 @@
 /* Entrance-exam popup — Mangalore Public Pre University College
    TEST MODE: leads go to the test number below. Change ONLY this line when going live. */
-var EXAM_WHATSAPP = '919966196013';
+var EXAM_WHATSAPP = '8310214992';
 
 (function () {
   function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
