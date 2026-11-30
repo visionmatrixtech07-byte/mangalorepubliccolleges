@@ -67,7 +67,16 @@ var EXAM_WHATSAPP = '+918310214992';
       'Student: ' + v('student') + '\nFather/Mother: ' + v('parent') + '\nContact: ' + phone +
       '\nSchool (10th Std): ' + v('school') + '\nBoard: ' + v('board') + '\nLocation: ' + v('loc') +
       '\nRemarks: ' + (v('remarks') || '-') + '\nSource: ' + src;
-    window.open('https://wa.me/' + EXAM_WHATSAPP + '?text=' + encodeURIComponent(t), '_blank');
+
+    // wa.me needs digits only (no "+", spaces or dashes)
+    var waNumber = String(EXAM_WHATSAPP).replace(/\D/g, '');
+    var url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(t);
+
+    // open in a new tab; if the browser blocks it, go to WhatsApp in the same tab
+    var w = null;
+    try { w = window.open(url, '_blank'); } catch (x) {}
+    if (!w) { put(localStorage, 'epSubmitted', '1'); location.href = url; return; }
+
     put(localStorage, 'epSubmitted', '1');
     f.hidden = true; box.querySelector('.ep-done').hidden = false;
   }
