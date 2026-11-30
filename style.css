@@ -182,3 +182,8 @@ header .btn{box-shadow:0 3px 0 #a8430a}
 @media(max-width:900px){.streams.four,.t4,.fgrid{grid-template-columns:repeat(2,1fr)}.fl{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.streams.four,.streams,.t4{grid-template-columns:1fr}.fgrid{gap:12px}.fl{grid-template-columns:1fr}.helpline a{font-size:22px}}
 @media(max-width:560px){.nums ul{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- v4 additions ---- */
+#facilities .card ul{padding-left:20px;display:grid;gap:6px}
+.motto{margin-top:30px;font:400 clamp(22px,3vw,30px) 'Young Serif',Georgia,serif;color:var(--saffron)}
+footer .tag{color:var(--gold);font-style:italic;margin:2px 0 8px}

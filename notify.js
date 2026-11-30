@@ -1,7 +1,7 @@
 /* Notification tab (home page). Edit the notices below; change NOTICE_VERSION when you add a new one so the tab blinks again. */
 var NOTICE_VERSION = '2026-11-26';
 var NOTICES = [
-  { title: 'Admissions open for 2027–28', text: 'Science (PCMB, PCMC) and Commerce (CEBA) with hostel facility.' },
+  { title: 'Admissions open for 2027–28', text: 'Science (PCMB, PCMC) and Commerce (CEBA, HEBA) with hostel facility.' },
   { title: 'Entrance exam for 10th Std students', text: 'Register now. Responses are recorded for admission, merit and scholarship.', action: 'Register now' },
   { title: 'Call or WhatsApp us', text: 'Call 91481 50388 · WhatsApp 78926 31849' }
 ];
