@@ -1,6 +1,6 @@
 /* Entrance-exam popup — Mangalore Public Pre University College
    TEST MODE: leads go to the test number below. Change ONLY this line when going live. */
-var EXAM_WHATSAPP = '+918310214992';
+var EXAM_WHATSAPP = '918310214992';
 
 (function () {
   function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
@@ -68,16 +68,16 @@ var EXAM_WHATSAPP = '+918310214992';
       '\nSchool (10th Std): ' + v('school') + '\nBoard: ' + v('board') + '\nLocation: ' + v('loc') +
       '\nRemarks: ' + (v('remarks') || '-') + '\nSource: ' + src;
 
-    // wa.me needs digits only (no "+", spaces or dashes)
+    // wa.me needs digits only, with country code (91 for India)
     var waNumber = String(EXAM_WHATSAPP).replace(/\D/g, '');
+    if (waNumber.length === 10) waNumber = '91' + waNumber;
     var url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(t);
 
     // open in a new tab; if the browser blocks it, go to WhatsApp in the same tab
     var w = null;
     try { w = window.open(url, '_blank'); } catch (x) {}
-    if (!w) { put(localStorage, 'epSubmitted', '1'); location.href = url; return; }
-
     put(localStorage, 'epSubmitted', '1');
+    if (!w) { location.href = url; return; }
     f.hidden = true; box.querySelector('.ep-done').hidden = false;
   }
 
